@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--
+    ========================================
+    جيل كود - Future City 2050
+    ========================================
+    موقع تعليمي تفاعلي لتعليم البرمجة والذكاء الاصطناعي للأطفال
+    رحلة تعلم مدتها 12 شهراً لبناء مدينة المستقبل
+    
+    المطور: جيل كود
+    الإصدار: v2.0
+    التاريخ: 2025
+    ========================================
+-->
+
+<head>
+    <!-- Meta Tags الأساسية -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Cache Control - منع التخزين المؤقت -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- معلومات الصفحة -->
+    <title>جيل كود 2050</title>
+    <meta name="description" content="تعليم البرمجة والذكاء الاصطناعي لأطفالكم بطريقة ممتعة وآمنة مع جيل كود">
+
+    <!-- ========================================
+         المكتبات والموارد الخارجية
+         ======================================== -->
+    
+    <!-- Tailwind CSS - إطار عمل CSS -->
+    <script src="https://cdn.tailwindcss.com?v=2.0"></script>
+
+    <!-- Google Fonts - الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ملف الأنماط المخصص -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ========================================
+         إعدادات Tailwind CSS
+         ======================================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // نظام الألوان المخصص
+                    colors: {
+                        primary: '#e91e63',    // الوردي الأساسي
+                        secondary: '#00bcd4',  // الأزرق السماوي
+                        accent: '#ff9800',     // البرتقالي
+                        darkbase: '#0f172a',   // الأزرق الداكن
+                        neutral: {
+                            100: '#ffffff',
+                            200: '#f1f5f9',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        }
+                    },
+                    // الخطوط المخصصة
+                    fontFamily: {
+                        arabic: ['Noto Sans Arabic', 'sans-serif'],  // الخط العربي
+                        english: ['Poppins', 'sans-serif']            // الخط الإنجليزي
+                    },
+                    // الحركات المخصصة
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out',           // ظهور من الأسفل
+                        'fade-in': 'fadeIn 0.8s ease-out',           // ظهور تدريجي
+                        'scale-up': 'scaleUp 0.3s ease-out',         // تكبير
+                        'glow': 'glow 2s ease-in-out infinite alternate', // توهج
+                        'float': 'float 6s ease-in-out infinite',    // طفو
+                        'slide-right': 'slideRight 1s ease-out',      // انزلاق يمين
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ========================================
+         الأنماط المخصصة والحركات
+         ======================================== -->
+    <style>
+        /* حركة الظهور من الأسفل */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gradient {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #fc2d87, #20dcf0, #ffb558, #17284e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            background-color: #17284e !important;
+            color: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        html {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Roadmap Styles */
+        .roadmap-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .roadmap-item.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* City Map Styles */
+        .city-map-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #17284e 0%, #1a2d5a 50%, #1e3266 100%);
+        }
+
+        .city-background {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(32, 220, 240, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(252, 45, 135, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 181, 88, 0.1) 0%, transparent 50%);
+        }
+
+        .city-building {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-building::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #20dcf0, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .city-building:hover::before {
+            opacity: 1;
+        }
+
+        .building-icon {
+            position: relative;
+        }
+
+        .building-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(32, 220, 240, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .city-building:hover .building-icon::after {
+            opacity: 1;
+        }
+
+        .district-header {
+            position: relative;
+        }
+
+        .district-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #20dcf0, transparent);
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        .city-streets {
+            z-index: 1;
+        }
+
+        /* Mobile Vertical Path */
+        @media (max-width: 1023px) {
+            .roadmap-container::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 3px;
+                background: linear-gradient(to bottom, transparent 0%, #20dcf0 10%, #20dcf0 90%, transparent 100%);
+                border-left: 3px dotted #20dcf0;
+                z-index: 1;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Mobile Connection points */
+        @media (max-width: 1023px) {
+            .roadmap-item::before {
+                content: '';
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                background: #20dcf0;
+                border: 3px solid #17284e;
+                border-radius: 50%;
+                z-index: 5;
+                top: 20px;
+                right: -6px;
+                transform: translateX(50%);
+            }
+
+            /* Special styling for start and end items on mobile */
+            .roadmap-item[data-job="1"]::before {
+                background: #22c55e;
+                box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+            }
+
+            .roadmap-item[data-job="12"]::before {
+                background: #ffd700;
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+        }
+    </style>
+
+</head>
+
+<!-- ========================================
+     بداية المحتوى الرئيسي
+     ======================================== -->
+<body class="font-arabic bg-darkbase text-neutral-100 min-h-screen">
+
+    <!-- خلفية الجسيمات المتحركة (معطلة حالياً) -->
+    <!-- <div class="particles" id="particles"></div> -->
+
+    <!-- ========================================
+         شريط التنقل العلوي
+         ======================================== -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-lg border-b border-neutral-200 shadow-lg">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-around h-20">
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-neutral-700 hover:text-primary p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#about"
+                        class="text-neutral-700 hover:text-primary transition-colors duration-300 font-medium">عن
+                        البرنامج</a>
+                    <a href="#pricing"
+                        class="text-neutral-700 hover:text-primary transition-colors duration-300 font-medium">الأسعار</a>
+                    <a href="#testimonials"
+                        class="text-neutral-700 hover:text-primary transition-colors duration-300 font-medium">التقييمات</a>
+                    <a href="#faq"
+                        class="text-neutral-700 hover:text-primary transition-colors duration-300 font-medium">الأسئلة
+                        الشائعة</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4 space-x-reverse">
+                    <button
+                        class="px-6 py-2 bg-primary text-white rounded-full hover:bg-primary/90 hover:scale-105 font-medium transition-all duration-300">
+                        دخول
+                    </button>
+                    <a href="#pricing"
+                        class="px-6 py-2 bg-primary text-white rounded-full hover:bg-primary/90 hover:scale-105 font-medium transition-all duration-300">
+                        سجل الآن
+                    </a>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 animate-fade-in">
+                    <img src="Jeelcode-Logo-Final-FF.png" alt="جيل كود" class="h-20 w-20">
+                </div>
+                <button
+                class="px-6 py-2 bg-darkbase text-white rounded-full hover:scale-105 duration-300 font-medium text-center">
+            انضم لشركائنا
+            </button>
+
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu"
+                class="md:hidden hidden bg-darkbase/95 backdrop-blur-lg border-t border-neutral-200/20 py-4 px-4">
+                <div class="flex flex-col space-y-4 text-center">
+                    <a href="#about"
+                        class="text-neutral-100 hover:text-secondary transition-colors duration-300 font-medium px-4 py-2 text-center">عن
+                        البرنامج</a>
+                    <a href="#pricing"
+                        class="text-neutral-100 hover:text-secondary transition-colors duration-300 font-medium px-4 py-2 text-center">الأسعار</a>
+                    <a href="#testimonials"
+                        class="text-neutral-100 hover:text-secondary transition-colors duration-300 font-medium px-4 py-2 text-center">التقييمات</a>
+                    <a href="#faq"
+                        class="text-neutral-100 hover:text-secondary transition-colors duration-300 font-medium px-4 py-2 text-center">الأسئلة
+                        الشائعة</a>
+                    <div class="flex flex-col space-y-2 px-4 pt-4">
+                        <button
+                            class="px-6 py-2 bg-primary text-white rounded-full hover:scale-105 duration-300 font-medium text-center">
+                            دخول
+                        </button>
+                        <a href="#pricing"
+                            class="px-6 py-2 bg-primary text-white rounded-full hover:scale-105 duration-300 font-medium text-center">
+                            سجل الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         القسم الرئيسي - Hero Section
+         ======================================== -->
+    <section class="pt-32 md:pt-20 pb-16 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 gradient-bg opacity-10"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float"
+            style="animation-delay: -3s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Change grid: on lg+ use 2 columns (video left, text right), on mobile stack -->
+            <div class="grid gap-12 items-center lg:grid-cols-2">
+                <!-- Video Column (left on desktop, top on mobile) -->
+                <div class="scroll-fade order-2 lg:order-1 m-4">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl animate-float">
+                        <div class="bg-gradient-to-br from-secondary to-primary p-1">
+                            <div class="w-full h-[80dvh] bg-darkbase rounded-3xl flex items-center justify-center">
+                                <div class="text-center text-white">
+                                    <div
+                                        class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer hover:scale-110 transition-transform duration-300">
+                                        <svg class="w-8 h-8 text-primary mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-2xl font-medium">شاهد فيديو تعريفي</p>
+                                    <p class="text-2xl opacity-80 mt-2">اكتشف رحلة تعلم البرمجة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Content Column (right on desktop, bottom on mobile) -->
+                <div class="scroll-fade order-1 lg:order-2">
+                    <h1 class="text-center text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6 leading-none">
+                        <p class="text-neutral-100 mb-3">اصنع مدينتك المستقبلية </p>
+                        <p class="text-secondary mt-2">بالذكاء الاصطناعي</p>
+                    </h1>
+
+                    <!-- Benefits List -->
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-2xl">
+                            <div
+                                class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-4 flex-shrink-0">
+                                <span class="text-white font-bold text-primary font-arabic">✓</span>
+                            </div>
+                            <span>رحلة تفاعلية لبناء مدينة المستقبل</span>
+                        </li>
+                        <li class="flex items-center text-2xl">
+                            <div
+                                class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-4 flex-shrink-0">
+                                <span class="text-white font-bold text-primary font-arabic">✓</span>
+                            </div>
+                            <span>12 وظيفة مستقبلية معتمدة على الذكاء الاصطناعي</span>
+                        </li>
+                        <li class="flex items-center text-2xl">
+                            <div
+                                class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-4 flex-shrink-0">
+                                <span class="text-white font-bold text-primary font-arabic">✓</span>
+                            </div>
+                            <span>منهج معتمد وشهادات دولية</span>
+                        </li>
+                    </ul>
+
+                    <p class="text-2xl text-neutral-200 mb-12 leading-relaxed">
+                        انطلقوا معنا في رحلة استثنائية لتعليم أطفالكم مهارات المستقبل من خلال منهج تفاعلي مبتكر يجمع بين
+                        المتعة والتعلم العميق.
+                    </p>
+
+                    <div class="flex justify-center">
+                        <a href="#pricing"
+                            class="bg-primary w-full text-white px-8 py-4 rounded-full text-xl font-bold text-primary font-arabic hover:scale-105 duration-300 shadow-lg inline-block text-center">
+                            سجل الآن ! 🚀
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- ========================================
+        قسم البرنامج - خريطة رحلة التعلم
+        ======================================== -->
+   <div class="w-full max-w-4xl mx-auto px-6 py-12" dir="rtl">
+    <h1 class="text-3xl font-bold text-primary font-arabic text-center mb-12 text-primary font-arabic">
+      🚀 خريطة رحلة التعلم (12 شهراً)
+    </h1>
+
+    <!-- Timeline wrapper -->
+    <div class="relative border-l-4 border-gradient-to-b from-primary to-secondary pl-12" style="border-image: linear-gradient(to bottom, #e91e63, #00bcd4) 1;">
+
+      <!-- ================= Phase 1 ================= -->
+      <div class="mb-16">
+        <!-- Phase Marker -->
+        <div class="mb-10 relative">
+          <div class="absolute -left-16 w-12 h-12 bg-primary shadow-lg animate-float flex items-center justify-center" style="clip-path: polygon(0% 0%, 100% 50%, 0% 100%);">
+            
+          </div>
+          <div class="bg-gradient-to-br from-primary/10 to-secondary/10 backdrop-blur-sm border border-primary/30 shadow-xl rounded-xl p-6 text-center glass-effect">
+            <h2 class="text-xl font-bold text-primary font-arabic text-primary font-arabic">المرحلة الأولى</h2>
+            <p class="text-neutral-600 font-arabic">الشهر 1 – 3</p>
+          </div>
+        </div>
+
+        <!-- Months -->
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary rounded-full border-2 border-white shadow-lg animate-float"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic text-primary font-arabic">الشهر الأول: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">أكمل مشروعك الأول.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary rounded-full border-2 border-white shadow-lg animate-float"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic text-primary font-arabic">الشهر الثاني: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">طور مهاراتك أكثر.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-20 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الثالث: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">أكمل تحدياً أكبر.</p>
+          </div>
+        </div>
+
+        <!-- Certificate -->
+        <div class="ml-6 mb-20 relative">
+          <div class="absolute -left-12 w-10 h-10 bg-accent shadow-lg animate-float flex items-center justify-center rounded-full" >
+            <span class="text-white text-2xl ">🏅</span>
+          </div>
+          <div class="bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm border border-accent/30 shadow-lg rounded-xl p-6 text-center">
+            <p class="text-2xl font-bold text-primary font-arabic text-accent font-arabic">🏅 معلم الشهادة</p>
+            <p class="text-neutral-600 font-arabic">إنجاز نهاية المرحلة الأولى</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= Phase 2 ================= -->
+      <div class="mb-16">
+        <div class="mb-10 relative">
+          <div class="absolute -left-16 w-12 h-12 bg-primary shadow-lg animate-float" style="clip-path: polygon(0% 0%, 100% 50%, 0% 100%);"></div>
+          <div class="bg-gradient-to-br from-primary/10 to-secondary/10 backdrop-blur-sm border border-primary/30 shadow-lg rounded-xl p-6 text-center">
+            <h2 class="text-xl font-bold text-primary font-arabic text-primary">المرحلة الثانية</h2>
+            <p class="text-neutral-600 font-arabic">الشهر 4 – 6</p>
+          </div>
+        </div>
+
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الرابع: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">ابدأ العمل على مشاريع الفريق.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الخامس: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">استكشف أدوات وتقنيات جديدة.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-20 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر السادس: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">قدم مشروعاً متكاملاً في مرحلة مهمة.</p>
+          </div>
+        </div>
+
+        <div class="ml-6 mb-20 relative">
+            <div class="absolute -left-12 w-10 h-10 bg-accent shadow-lg animate-float flex items-center justify-center rounded-full" >
+                <span class="text-white text-2xl ">🏅</span>
+              </div>
+          <div class="bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm border border-accent/30 shadow-lg rounded-xl p-6 text-center">
+            <p class="text-2xl font-bold text-primary font-arabic text-accent font-arabic">🏅 معلم الشهادة</p>
+            <p class="text-neutral-600 font-arabic">إنجاز نهاية المرحلة الثانية</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= Phase 3 ================= -->
+      <div class="mb-16">
+        <div class="mb-10 relative">
+          <div class="absolute -left-16 w-12 h-12 bg-primary shadow-lg animate-float" style="clip-path: polygon(0% 0%, 100% 50%, 0% 100%);"></div>
+          <div class="bg-gradient-to-br from-primary/10 to-secondary/10 backdrop-blur-sm border border-primary/30 shadow-lg rounded-xl p-6 text-center">
+            <h2 class="text-xl font-bold text-primary font-arabic text-primary">المرحلة الثالثة</h2>
+            <p class="text-neutral-600 font-arabic">الشهر 7 – 9</p>
+          </div>
+        </div>
+
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر السابع: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">تولى مشروعاً فردياً متقدماً.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الثامن: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">جرب حلولاً إبداعية.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-20 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر التاسع: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">استعد لعروض الفريق.</p>
+          </div>
+        </div>
+
+        <div class="ml-6 mb-20 relative">
+            <div class="absolute -left-12 w-10 h-10 bg-accent shadow-lg animate-float flex items-center justify-center rounded-full" >
+                <span class="text-white text-2xl ">🏅</span>
+              </div>
+          <div class="bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm border border-accent/30 shadow-lg rounded-xl p-6 text-center">
+            <p class="text-2xl font-bold text-primary font-arabic text-accent font-arabic">🏅 معلم الشهادة</p>
+            <p class="text-neutral-600 font-arabic">إنجاز نهاية المرحلة الثالثة</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= Phase 4 ================= -->
+      <div class="mb-16">
+        <div class="mb-10 relative">
+          <div class="absolute -left-16 w-12 h-12 bg-primary shadow-lg animate-float" style="clip-path: polygon(0% 0%, 100% 50%, 0% 100%);"></div>
+          <div class="bg-gradient-to-br from-primary/10 to-secondary/10 backdrop-blur-sm border border-primary/30 shadow-lg rounded-xl p-6 text-center">
+            <h2 class="text-xl font-bold text-primary font-arabic text-primary">المرحلة الرابعة</h2>
+            <p class="text-neutral-600 font-arabic">الشهر 10 – 12</p>
+          </div>
+        </div>
+
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر العاشر: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">تعاون في مشروع التخرج.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-8 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الحادي عشر: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">حسن وطور عملك.</p>
+          </div>
+        </div>
+        <div class="ml-6 mb-20 relative group">
+          <div class="absolute -left-10 w-6 h-6 bg-gradient-to-br from-primary to-secondary shadow-lg animate-float rounded-full border-2 border-white"></div>
+          <div class="bg-white/90 backdrop-blur-sm shadow-lg rounded-lg p-5 group-hover:scale-105 transition-all duration-300 border border-primary/20">
+            <p class="font-bold text-primary font-arabic">الشهر الثاني عشر: المهمة 🎯</p>
+            <p class="text-neutral-600 font-arabic">قدم إنجازك النهائي.</p>
+          </div>
+        </div>
+
+      
+      </div>
+  <!-- Final Certificate -->
+        <div class="ml-6 mb-20 relative">
+            <div class="absolute -left-12 w-10 h-10 bg-accent shadow-lg animate-float flex items-center justify-center rounded-full" >
+                <span class="text-white text-2xl ">🏆</span>
+          </div>
+          <div class="bg-gradient-to-br from-accent/20 to-primary/20 backdrop-blur-sm border border-accent/40 shadow-xl rounded-xl p-6 text-center">
+            <p class="text-xl font-bold text-primary font-arabic text-accent font-arabic">🏆 الشهادة النهائية</p>
+            <p class="text-neutral-600 font-arabic">معلم التخرج</p>
+        </div>
+        </div>
+        
+    </div>
+
+  
+  </div>
+
+                <!-- Final CTA -->
+                <div class="text-center mt-16 scroll-fade">
+                    <div class="glass-effect rounded-3xl p-8 max-w-2xl mx-auto border border-neutral-300/20">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="text-4xl mr-3">🎯</div>
+                            <h3 class="text-2xl font-bold text-primary font-arabic text-neutral-100">انطلق الآن لتصل إلى منصب رئيس بلدية المدينة!
+                            </h3>
+                        </div>
+                        <p class="text-neutral-200 mb-6">اتبع خريطة الطريق واكتسب مهارات الذكاء الاصطناعي خطوة بخطوة</p>
+                        <a href="#pricing"
+                            class="inline-block bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full font-medium hover:scale-105 transition-transform duration-300">
+                            سجل الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Carousel -->
+            <section class="py-20 relative z-10">
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 scroll-fade">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6">
+                            <span class="text-secondary">شهادات معتمدة</span> دولياً
+                        </h2>
+                        <p class="text-xl text-neutral-200">احصل على شهادات معتمدة في كل مرحلة من رحلة التعلم</p>
+                    </div>
+
+                    <div class="relative overflow-hidden">
+                        <div id="certificates-carousel" class="flex transition-transform duration-500 ease-in-out">
+                            <!-- Certificate 1 -->
+                            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
+                                <div
+                                    class="bg-white rounded-3xl p-8 shadow-xl border-2 border-secondary/20 hover:border-secondary transition-all duration-300">
+                                    <div
+                                        class="aspect-[4/3] bg-gradient-to-br from-secondary/20 to-primary/20 rounded-2xl flex items-center justify-center mb-6">
+                                        <div class="text-center">
+                                            <div class="text-6xl mb-4">🏆</div>
+                                            <h3 class="text-xl font-bold text-primary font-arabic text-darkbase">شهادة التصميم</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-center text-darkbase">شهادة معتمدة في التصميم والإبداع الرقمي</p>
+                                </div>
+                            </div>
+
+                            <!-- Certificate 2 -->
+                            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
+                                <div
+                                    class="bg-white rounded-3xl p-8 shadow-xl border-2 border-accent/20 hover:border-accent transition-all duration-300">
+                                    <div
+                                        class="aspect-[4/3] bg-gradient-to-br from-accent/20 to-primary/20 rounded-2xl flex items-center justify-center mb-6">
+                                        <div class="text-center">
+                                            <div class="text-6xl mb-4">🤖</div>
+                                            <h3 class="text-xl font-bold text-primary font-arabic text-darkbase">شهادة الذكاء الاصطناعي</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-center text-darkbase">شهادة معتمدة في الذكاء الاصطناعي والتعلم الآلي
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Certificate 3 -->
+                            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
+                                <div
+                                    class="bg-white rounded-3xl p-8 shadow-xl border-2 border-primary/20 hover:border-primary transition-all duration-300">
+                                    <div
+                                        class="aspect-[4/3] bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl flex items-center justify-center mb-6">
+                                        <div class="text-center">
+                                            <div class="text-6xl mb-4">👑</div>
+                                            <h3 class="text-xl font-bold text-primary font-arabic text-darkbase">شهادة القيادة</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-center text-darkbase">شهادة معتمدة في القيادة وإدارة المشاريع</p>
+                                </div>
+                            </div>
+
+                            <!-- Certificate 4 -->
+                            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
+                                <div
+                                    class="bg-white rounded-3xl p-8 shadow-xl border-2 border-darkbase/20 hover:border-darkbase transition-all duration-300">
+                                    <div
+                                        class="aspect-[4/3] bg-gradient-to-br from-darkbase/20 to-secondary/20 rounded-2xl flex items-center justify-center mb-6">
+                                        <div class="text-center">
+                                            <div class="text-6xl mb-4">💻</div>
+                                            <h3 class="text-xl font-bold text-primary font-arabic text-darkbase">شهادة البرمجة</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-center text-darkbase">شهادة معتمدة في البرمجة وتطوير التطبيقات</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Carousel Controls -->
+                        <button id="prev-cert"
+                            class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-lg hover:scale-110 transition-all duration-300">
+                            <svg class="w-6 h-6 text-darkbase" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7">
+                                </path>
+                            </svg>
+                        </button>
+                        <button id="next-cert"
+                            class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-full p-3 shadow-lg hover:scale-110 transition-all duration-300">
+                            <svg class="w-6 h-6 text-darkbase" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What Makes Us Unique -->
+            <section class="py-20 relative z-10">
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 scroll-fade">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6">
+                            ما يميز <span class="text-primary">جيل كود</span>
+                        </h2>
+                        <p class="text-xl text-neutral-200">نحن الخيار الأول لتعليم البرمجة للأطفال في المنطقة</p>
+                    </div>
+ <!-- Tools Logos Section -->
+ <div class="scroll-fade mb-10">
+    <h3 class="text-2xl font-bold text-primary font-arabic text-neutral-100 mb-10 text-center">أدواتنا التعليمية</h3>
+    
+    <!-- Tools Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Tool 1 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🤖</div>
+                <p class="text-2xl font-medium text-darkbase">ChatGPT</p>
+            </div>
+        </div>
+        <!-- Tool 2 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🎯</div>
+                <p class="text-2xl font-medium text-darkbase">Google</p>
+            </div>
+        </div>
+        <!-- Tool 3 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">⚡</div>
+                <p class="text-2xl font-medium text-darkbase">TinkerCad</p>
+            </div>
+        </div>
+        <!-- Tool 4 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🚀</div>
+                <p class="text-2xl font-medium text-darkbase">Canva</p>
+            </div>
+        </div>
+        <!-- Tool 5 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">💎</div>
+                <p class="text-2xl font-medium text-darkbase">Bolt</p>
+            </div>
+        </div>
+        <!-- Tool 6 -->
+        <div class="bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🎨</div>
+                <p class="text-2xl font-medium text-darkbase">Nano Banana - Gemini</p>
+            </div>
+        </div>
+        
+        <!-- Additional Tools (Hidden by default) -->
+        <div class="additional-tool bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300" style="display: none;">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🔧</div>
+                <p class="text-2xl font-medium text-darkbase">Scratch</p>
+            </div>
+        </div>
+        <div class="additional-tool bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300" style="display: none;">
+            <div class="text-center">
+                <div class="text-4xl mb-2">🎮</div>
+                <p class="text-2xl font-medium text-darkbase">Unity</p>
+            </div>
+        </div>
+        <div class="additional-tool bg-neutral-200 rounded-2xl p-6 flex items-center justify-center hover:scale-105 transition-all duration-300" style="display: none;">
+            <div class="text-center">
+                <div class="text-4xl mb-2">📱</div>
+                <p class="text-2xl font-medium text-darkbase">App Inventor</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Show More Button -->
+    <div class="text-center mt-8">
+        <button id="show-more-tools" class="bg-primary text-white px-8 py-3 rounded-full font-medium hover:scale-105 transition-all duration-300 shadow-lg">
+            عرض المزيد
+        </button>
+    </div>
+</div>
+                    <div class="grid lg:grid-cols-2  items-center">
+                       
+
+                        <!-- Benefits -->
+                        <div class="scroll-fade">
+                            <h3 class="text-2xl font-bold text-primary font-arabic text-neutral-100 mb-10">لماذا نحن الأفضل؟</h3>
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">منهج تفاعلي مبتكر</h4>
+                                        <p class="text-neutral-200">تعلم من خلال بناء مدينة المستقبل بطريقة ممتعة
+                                            وتفاعلية</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">مدرسون معتمدون</h4>
+                                        <p class="text-neutral-200">فريق من خبراء التعليم المتخصصين في تعليم الأطفال</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">متابعة فردية</h4>
+                                        <p class="text-neutral-200">تقييم مستمر وتقارير دورية لأولياء الأمور</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-neutral-100 rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-darkbase font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">بيئة آمنة 100%</h4>
+                                        <p class="text-neutral-200">منصة تعليمية آمنة مع رقابة كاملة من أولياء الأمور
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                          <div class="scroll-fade">
+                            <h3 class="text-2xl font-bold text-primary font-arabic text-neutral-100 mb-10"></h3>
+
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">منهج تفاعلي مبتكر</h4>
+                                        <p class="text-neutral-200">تعلم من خلال بناء مدينة المستقبل بطريقة ممتعة
+                                            وتفاعلية</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">مدرسون معتمدون</h4>
+                                        <p class="text-neutral-200">فريق من خبراء التعليم المتخصصين في تعليم الأطفال</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-white font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">متابعة فردية</h4>
+                                        <p class="text-neutral-200">تقييم مستمر وتقارير دورية لأولياء الأمور</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div
+                                        class="w-8 h-8 bg-neutral-100 rounded-full flex items-center justify-center ml-4 flex-shrink-0 mt-1">
+                                        <span class="text-darkbase font-bold text-primary font-arabic text-2xl">✓</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-primary font-arabic text-neutral-100 text-2xl mb-1">بيئة آمنة 100%</h4>
+                                        <p class="text-neutral-200">منصة تعليمية آمنة مع رقابة كاملة من أولياء الأمور
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Block -->
+            <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+                <div class="container mx-auto px-4 lg:px-8 text-center scroll-fade">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-white mb-6">
+                        ابدأ رحلة طفلك مع جيل كود اليوم!
+                    </h2>
+                    <p class="text-xl text-white mb-8 max-w-2xl mx-auto">
+                        انضم إلى آلاف الأطفال الذين يتعلمون مهارات المستقبل معنا
+                    </p>
+                    <a href="#pricing"
+                        class="bg-white text-primary px-12 py-6 rounded-full text-2xl font-bold text-primary font-arabic hover:scale-105 duration-300 shadow-2xl inline-block">
+                        سجل الآن! 🎉
+                    </a>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section id="pricing" class="py-20 relative z-10">
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 scroll-fade">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6">
+                            اختر <span class="text-primary">الخطة المناسبة</span> لطفلك
+                        </h2>
+                        <p class="text-xl text-neutral-200">خطط مرنة تناسب جميع الاحتياجات والميزانيات</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <!-- Basic Plan -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 scroll-fade pricing-card border-4 border-darkbase">
+                            <div class="text-center pricing-card-content">
+                                <h3 class="text-2xl font-bold text-primary font-arabic text-gray-800 mb-4">الخطة الأساسية</h3>
+                                <div class="text-4xl font-bold text-primary font-arabic text-secondary mb-2">$99</div>
+                                <p class="text-gray-700 mb-6">شهرياً</p>
+
+                                <ul class="space-y-4 mb-8 text-right pricing-card-features">
+                                    <li class="flex items-center">
+                                        <span class="text-secondary ml-3">✓</span>
+                                        <span class="text-darkbase">دروس تفاعلية يومية</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-secondary ml-3">✓</span>
+                                        <span class="text-darkbase">مشاريع عملية أسبوعية</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-secondary ml-3">✓</span>
+                                        <span class="text-darkbase">دعم فني 24/7</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-secondary ml-3">✓</span>
+                                        <span class="text-darkbase">شهادة إتمام</span>
+                                    </li>
+                                </ul>
+
+                                <a href="#pricing"
+                                    class="w-full bg-secondary text-white py-3 rounded-full font-bold text-primary font-arabic hover:scale-105 transition-all duration-300 inline-block pricing-card-button">
+                                    سجل الآن
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Plus Plan (Featured) -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 scroll-fade pricing-card border-4 border-solid border-primary">
+                            <div class="text-center pricing-card-content">
+
+                                <h3 class="text-2xl font-bold text-primary font-arabic text-gray-800 mb-4">الخطة المتقدمة</h3>
+                                <div class="text-4xl font-bold text-primary font-arabic text-primary mb-2">$149</div>
+                                <p class="text-gray-700 mb-6">شهرياً</p>
+
+                                <ul class="space-y-4 mb-8 text-right pricing-card-features">
+                                    <li class="flex items-center text-gray-800">
+                                        <span class="text-primary ml-3">✓</span>
+                                        <span>كل مزايا الخطة الأساسية</span>
+                                    </li>
+                                    <li class="flex items-center text-gray-800">
+                                        <span class="text-primary ml-3">✓</span>
+                                        <span>جلسات فردية مع المدرس</span>
+                                    </li>
+                                    <li class="flex items-center text-gray-800">
+                                        <span class="text-primary ml-3">✓</span>
+                                        <span>تقارير تقدم مفصلة</span>
+                                    </li>
+                                    <li class="flex items-center text-gray-800">
+                                        <span class="text-primary ml-3">✓</span>
+                                        <span>مشاريع متقدمة</span>
+                                    </li>
+                                    <li class="flex items-center text-gray-800">
+                                        <span class="text-primary ml-3">✓</span>
+                                        <span>دوات إضافية للذكاء الاصطناعي</span>
+                                    </li>
+                                </ul>
+
+                                <a href="#pricing"
+                                    class="w-full bg-primary text-white py-3 rounded-full font-bold text-primary font-arabic hover:scale-105 transition-all duration-300 inline-block pricing-card-button">
+                                    سجل الآن
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Premium Plan -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 scroll-fade pricing-card border-4 border-darkbase">
+                            <div class="text-center pricing-card-content">
+                                <h3 class="text-2xl font-bold text-primary font-arabic text-gray-800 mb-4">الخطة المميزة</h3>
+                                <div class="text-4xl font-bold text-primary font-arabic text-accent mb-2">$199</div>
+                                <p class="text-gray-700 mb-6">شهرياً</p>
+
+                                <ul class="space-y-4 mb-8 text-right pricing-card-features">
+                                    <li class="flex items-center">
+                                        <span class="text-accent ml-3">✓</span>
+                                        <span class="text-darkbase">كل مزايا الخطة المتقدمة</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-accent ml-3">✓</span>
+                                        <span class="text-darkbase">مدرس شخصي مخصص</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-accent ml-3">✓</span>
+                                        <span class="text-darkbase">مشاريع مخصصة</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-accent ml-3">✓</span>
+                                        <span class="text-darkbase">ورش عمل حصرية</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="text-accent ml-3">✓</span>
+                                        <span class="text-darkbase">شهادات معتمدة دولياً</span>
+                                    </li>
+                                </ul>
+
+                                <a href="#pricing"
+                                    class="w-full bg-accent text-white py-3 rounded-full font-bold text-primary font-arabic hover:scale-105 transition-all duration-300 inline-block pricing-card-button">
+                                    سجل الآن
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section id="testimonials" class="py-20 relative z-10">
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 scroll-fade">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6">
+                            ماذا يقول <span class="text-primary">الأهالي والأطفال</span>
+                        </h2>
+                        <p class="text-xl text-neutral-200">آراء حقيقية من عائلات جيل كود</p>
+                    </div>
+
+                    <div class="relative overflow-hidden">
+                        <div id="testimonials-carousel" class="flex transition-transform duration-500 ease-in-out">
+                            <!-- Parent Testimonial 1 -->
+                            <div class="flex-shrink-0 w-full md:w-1/2 px-4">
+                                <div class="bg-gradient-to-br from-secondary/10 to-primary/10 rounded-3xl p-8">
+                                    <div class="flex items-center mb-6">
+                                        <div
+                                            class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center ml-4 text-2xl">
+                                            👩</div>
+                                        <div>
+                                            <h4 class="font-bold text-primary font-arabic text-gray-100 text-2xl">أم سارة</h4>
+                                            <p class="text-primary">ولي أمر</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-100 leading-relaxed text-2xl mb-4">
+                                        "ابنتي سارة أصبحت أكثر ثقة بنفسها وحباً للتعلم. المنهج ممتع جداً وتفاعلي بطريقة
+                                        مذهلة!"
+                                    </p>
+                                    <div class="flex text-accent text-xl">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kid Testimonial 1 -->
+                            <div class="flex-shrink-0 w-full md:w-1/2 px-4">
+                                <div class="bg-gradient-to-br from-accent/10 to-secondary/10 rounded-3xl p-8 relative">
+                                    <div class="absolute -top-4 right-8 w-8 h-8 bg-accent transform rotate-45"></div>
+                                    <div class="flex items-center mb-6">
+                                        <div
+                                            class="w-16 h-16 bg-accent rounded-full flex items-center justify-center ml-4 text-2xl">
+                                            🧒</div>
+                                        <div>
+                                            <h4 class="font-bold text-primary font-arabic text-gray-800 text-2xl">أحمد (12 سنة)</h4>
+                                            <p class="text-gray-700">طالب جيل كود</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-800 leading-relaxed text-2xl mb-4">
+                                        "أحب بناء مدينة المستقبل! صممت لعبة رائعة وأصبحت أعرف كيف أبرمج الروبوتات 🤖"
+                                    </p>
+                                    <div class="flex text-accent text-xl">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parent Testimonial 2 -->
+                            <div class="flex-shrink-0 w-full md:w-1/2 px-4">
+                                <div class="bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl p-8">
+                                    <div class="flex items-center mb-6">
+                                        <div
+                                            class="w-16 h-16 bg-primary rounded-full flex items-center justify-center ml-4 text-2xl">
+                                            👨</div>
+                                        <div>
+                                            <h4 class="font-bold text-primary font-arabic text-gray-800 text-2xl">أبو محمد</h4>
+                                            <p class="text-gray-700">ولي أمر</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-800 leading-relaxed text-2xl mb-4">
+                                        "استثمار ممتاز لمستقبل أطفالنا. المدرسون محترفون والمنهج مواكب للتكنولوجيا
+                                        الحديثة."
+                                    </p>
+                                    <div class="flex text-accent text-xl">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kid Testimonial 2 -->
+                            <div class="flex-shrink-0 w-full md:w-1/2 px-4">
+                                <div class="bg-gradient-to-br from-darkbase/10 to-primary/10 rounded-3xl p-8 relative">
+                                    <div class="absolute -top-4 right-8 w-8 h-8 bg-darkbase transform rotate-45"></div>
+                                    <div class="flex items-center mb-6">
+                                        <div
+                                            class="w-16 h-16 bg-darkbase rounded-full flex items-center justify-center ml-4 text-2xl">
+                                            👧</div>
+                                        <div>
+                                            <h4 class="font-bold text-primary font-arabic text-gray-800 text-2xl">فاطمة (10 سنوات)</h4>
+                                            <p class="text-gray-700">طالبة جيل كود</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-800 leading-relaxed text-2xl mb-4">
+                                        "أريد أن أصبح رئيسة مدينة حقيقية! تعلمت كيف أصمم وأبرمج وأدير المشاريع 👑"
+                                    </p>
+                                    <div class="flex text-accent text-xl">
+                                        ⭐⭐⭐⭐⭐
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section id="faq" class="py-20 relative z-10">
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="text-center mb-16 scroll-fade">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-primary font-arabic text-neutral-100 mb-6">
+                            <span class="text-primary">الأسئلة الشائعة</span>
+                        </h2>
+                        <p class="text-xl text-neutral-200">إجابات على أهم الأسئلة التي قد تخطر ببالكم</p>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto">
+                        <!-- FAQ Item 1 -->
+                        <div class="glass-effect rounded-2xl mb-4 shadow-sm scroll-fade">
+                            <button
+                                class="faq-question w-full text-right p-6 focus:outline-none flex items-center justify-between"
+                                data-target="faq1">
+                                <span class="text-2xl font-bold text-primary font-arabic text-neutral-100">ما هو العمر المناسب للانضمام إلى جيل
+                                    كود؟</span>
+                                <svg class="w-6 h-6 text-primary transform transition-transform duration-300"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div id="faq1" class="faq-answer hidden px-6 pb-6">
+                                <p class="text-neutral-200 leading-relaxed">برامجنا مصممة للأطفال من عمر 8 إلى 16 سنة.
+                                    نقوم بتقسيم
+                                    الأطفال إلى مجموعات عمرية مناسبة لضمان أفضل تجربة تعليمية.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="glass-effect rounded-2xl mb-4 shadow-sm scroll-fade">
+                            <button
+                                class="faq-question w-full text-right p-6 focus:outline-none flex items-center justify-between"
+                                data-target="faq2">
+                                <span class="text-2xl font-bold text-primary font-arabic text-neutral-100">هل يحتاج طفلي إلى خبرة مسبقة في
+                                    البرمجة؟</span>
+                                <svg class="w-6 h-6 text-primary transform transition-transform duration-300"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div id="faq2" class="faq-answer hidden px-6 pb-6">
+                                <p class="text-neutral-200 leading-relaxed">لا، إطلاقاً! منهجنا مصمم للمبتدئين تماماً.
+                                    نبدأ من
+                                    الأساسيات ونتدرج بشكل ممتع ومفهوم حتى يصل طفلكم إلى مستوى متقدم.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="glass-effect rounded-2xl mb-4 shadow-sm scroll-fade">
+                            <button
+                                class="faq-question w-full text-right p-6 focus:outline-none flex items-center justify-between"
+                                data-target="faq3">
+                                <span class="text-2xl font-bold text-primary font-arabic text-neutral-100">كم من الوقت يحتاج طفلي لإكمال
+                                    البرنامج؟</span>
+                                <svg class="w-6 h-6 text-primary transform transition-transform duration-300"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div id="faq3" class="faq-answer hidden px-6 pb-6">
+                                <p class="text-neutral-200 leading-relaxed">البرنامج الكامل يستغرق 12 شهراً مقسمة على 4
+                                    مستويات، كل
+                                    مستوى 3 أشهر. يمكن للطفل التقدم بوتيرته الخاصة حسب قدراته واهتماماته.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="glass-effect rounded-2xl mb-4 shadow-sm scroll-fade">
+                            <button
+                                class="faq-question w-full text-right p-6 focus:outline-none flex items-center justify-between"
+                                data-target="faq4">
+                                <span class="text-2xl font-bold text-primary font-arabic text-neutral-100">هل الدروس مباشرة أم مسجلة؟</span>
+                                <svg class="w-6 h-6 text-primary transform transition-transform duration-300"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div id="faq4" class="faq-answer hidden px-6 pb-6">
+                                <p class="text-neutral-200 leading-relaxed">نوفر كلا الخيارين! دروس مباشرة مع المدرس
+                                    للتفاعل
+                                    والأسئلة، ودروس مسجلة يمكن مراجعتها في أي وقت. كما نقدم جلسات فردية حسب الخطة
+                                    المختارة.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 5 -->
+                        <div class="glass-effect rounded-2xl mb-4 shadow-sm scroll-fade">
+                            <button
+                                class="faq-question w-full text-right p-6 focus:outline-none flex items-center justify-between"
+                                data-target="faq5">
+                                <span class="text-2xl font-bold text-primary font-arabic text-neutral-100">ما هي متطلبات الجهاز والإنترنت؟</span>
+                                <svg class="w-6 h-6 text-primary transform transition-transform duration-300"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div id="faq5" class="faq-answer hidden px-6 pb-6">
+                                <p class="text-neutral-200 leading-relaxed">يحتاج طفلكم إلى جهاز كمبيوتر أو تابلت بمتصفح
+                                    إنترنت
+                                    حديث، واتصال إنترنت مستقر. جميع البرامج والأدوات متوفرة مجاناً عبر منصتنا.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-darkbase text-white py-16 m-0 w-full">
+                <div class="w-full px-4 lg:px-8">
+                    <div class="grid md:grid-cols-4 gap-8 mb-8">
+                        <!-- Logo & Description -->
+                        <div class="md:col-span-2">
+                            <img src="Jeelcode-Logo-Final-FF.png" alt="جيل كود"
+                                class="h-12 w-auto mb-4 filter brightness-1 ">
+                            <p class="text-neutral-300 leading-relaxed mb-6 max-w-md">
+                                نحن رواد تعليم البرمجة والذكاء الاصطناعي للأطفال في المنطقة العربية. نؤمن بأن كل طفل
+                                يمكنه أن
+                                يصبح مطوراً ومبدعاً في عالم التكنولوجيا.
+                            </p>
+                            <!-- Social Icons -->
+                            <div class="flex space-x-4 space-x-reverse">
+                                <a href="#"
+                                    class="w-14 h-14 bg-primary rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                                    <span class="text-white font-bold text-primary font-arabic">f</span>
+                                </a>
+                                <a href="#"
+                                    class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                                    <span class="text-white font-bold text-primary font-arabic">t</span>
+                                </a>
+                                <a href="#"
+                                    class="w-14 h-14 bg-accent rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                                    <span class="text-white font-bold text-primary font-arabic">i</span>
+                                </a>
+                                <a href="#"
+                                    class="w-14 h-14 bg-primary rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                                    <span class="text-white font-bold text-primary font-arabic">y</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Quick Links -->
+                        <div>
+                            <h3 class="text-xl font-bold text-primary font-arabic mb-4 text-secondary">روابط سريعة</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#about"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">عن
+                                        البرنامج</a></li>
+                                <li><a href="#pricing"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">الأسعار</a>
+                                </li>
+                                <li><a href="#testimonials"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">التقييمات</a>
+                                </li>
+                                <li><a href="#faq"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">الأسئلة
+                                        الشائعة</a></li>
+                                <li><a href="#"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">المدونة</a>
+                                </li>
+                                <li><a href="#"
+                                        class="text-neutral-300 hover:text-white transition-colors duration-300">اتصل
+                                        بنا</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div>
+                            <h3 class="text-xl font-bold text-primary font-arabic mb-4 text-accent">معلومات التواصل</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center">
+                                    <div
+                                        class="w-8 h-8 bg-primary rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                                        <span class="text-white text-2xl">📧</span>
+                                    </div>
+                                    <span class="text-neutral-300">info@jeelcode.com</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <div
+                                        class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                                        <span class="text-white text-2xl">📞</span>
+                                    </div>
+                                    <span class="text-neutral-300">+966 50 123 4567</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <div
+                                        class="w-8 h-8 bg-accent rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                                        <span class="text-white text-2xl">📍</span>
+                                    </div>
+                                    <span class="text-neutral-300">الرياض، المملكة العربية السعودية</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Bar -->
+                    <div class="border-t border-neutral-300/20 pt-8 text-center">
+                        <p class="text-neutral-300">© 2025 جيل كود. جميع الحقوق محفوظة.</p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- ========================================
+                 JavaScript - الوظائف التفاعلية
+                 ======================================== -->
+            <script>
+                // ========================================
+                // إدارة القائمة المحمولة
+                // ========================================
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Scroll Animation Observer
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all elements with scroll-fade class
+                document.querySelectorAll('.scroll-fade').forEach(el => {
+                    observer.observe(el);
+                });
+
+                // Roadmap Animation Observer
+                const roadmapObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const roadmapContainer = entry.target;
+                            const roadmapItems = roadmapContainer.querySelectorAll('.roadmap-item');
+
+                            // Animate items one by one
+                            roadmapItems.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.classList.add('animate-in');
+                                }, index * 200); // 200ms delay between each item
+                            });
+
+                            // Stop observing after animation starts
+                            roadmapObserver.unobserve(roadmapContainer);
+                        }
+                    });
+                }, {
+                    threshold: 0.2,
+                    rootMargin: '0px 0px -100px 0px'
+                });
+
+                // Observe roadmap container
+                const roadmapContainer = document.querySelector('.roadmap-container');
+                if (roadmapContainer) {
+                    roadmapObserver.observe(roadmapContainer);
+                }
+
+                // Certificates Carousel
+                const certCarousel = document.getElementById('certificates-carousel');
+                const prevCertBtn = document.getElementById('prev-cert');
+                const nextCertBtn = document.getElementById('next-cert');
+                let certCurrentIndex = 0;
+                const certTotalItems = 4;
+                const certItemsToShow = window.innerWidth >= 768 ? 3 : 1;
+
+                function updateCertCarousel() {
+                    const translateX = -(certCurrentIndex * (100 / certItemsToShow));
+                    certCarousel.style.transform = `translateX(${translateX}%)`;
+                }
+
+                nextCertBtn.addEventListener('click', () => {
+                    certCurrentIndex = (certCurrentIndex + 1) % (certTotalItems - certItemsToShow + 1);
+                    updateCertCarousel();
+                });
+
+                prevCertBtn.addEventListener('click', () => {
+                    certCurrentIndex = certCurrentIndex === 0 ? certTotalItems - certItemsToShow : certCurrentIndex - 1;
+                    updateCertCarousel();
+                });
+
+                // Auto-play certificates carousel
+                setInterval(() => {
+                    certCurrentIndex = (certCurrentIndex + 1) % (certTotalItems - certItemsToShow + 1);
+                    updateCertCarousel();
+                }, 4000);
+
+                // Tools Show More Functionality
+                const showMoreBtn = document.getElementById('show-more-tools');
+                let showingAll = false;
+
+                showMoreBtn.addEventListener('click', () => {
+                    if (showingAll) {
+                        // Hide additional tools
+                        const additionalTools = document.querySelectorAll('.additional-tool');
+                        additionalTools.forEach(tool => {
+                            tool.style.display = 'none';
+                        });
+                        showMoreBtn.textContent = 'عرض المزيد';
+                        showingAll = false;
+                    } else {
+                        // Show additional tools
+                        const additionalTools = document.querySelectorAll('.additional-tool');
+                        additionalTools.forEach(tool => {
+                            tool.style.display = 'block';
+                        });
+                        showMoreBtn.textContent = 'عرض أقل';
+                        showingAll = true;
+                    }
+                });
+
+                // Testimonials Carousel with Touch Support
+                const testimonialCarousel = document.getElementById('testimonials-carousel');
+                let testimonialCurrentIndex = 0;
+                const testimonialTotalItems = 4;
+                const testimonialItemsToShow = window.innerWidth >= 768 ? 2 : 1;
+
+                // Touch variables
+                let startX = 0;
+                let startY = 0;
+                let endX = 0;
+                let endY = 0;
+                let isDragging = false;
+
+                function updateTestimonialCarousel() {
+                    const translateX = -(testimonialCurrentIndex * (100 / testimonialItemsToShow));
+                    testimonialCarousel.style.transform = `translateX(${translateX}%)`;
+                }
+
+                // Touch start
+                testimonialCarousel.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                    isDragging = true;
+                });
+
+                // Touch move
+                testimonialCarousel.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    e.preventDefault(); // Prevent scrolling
+                });
+
+                // Touch end
+                testimonialCarousel.addEventListener('touchend', (e) => {
+                    if (!isDragging) return;
+
+                    endX = e.changedTouches[0].clientX;
+                    endY = e.changedTouches[0].clientY;
+
+                    const deltaX = endX - startX;
+                    const deltaY = endY - startY;
+
+                    // Only process horizontal swipes (ignore vertical scrolling)
+                    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                        if (deltaX > 0) {
+                            // Swipe right - go to previous
+                            testimonialCurrentIndex = testimonialCurrentIndex === 0 ?
+                                testimonialTotalItems - testimonialItemsToShow :
+                                testimonialCurrentIndex - 1;
+                        } else {
+                            // Swipe left - go to next
+                            testimonialCurrentIndex = (testimonialCurrentIndex + 1) %
+                                (testimonialTotalItems - testimonialItemsToShow + 1);
+                        }
+                        updateTestimonialCarousel();
+                    }
+
+                    isDragging = false;
+                });
+
+                // Mouse drag support for desktop
+                testimonialCarousel.addEventListener('mousedown', (e) => {
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    isDragging = true;
+                    e.preventDefault();
+                });
+
+                testimonialCarousel.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                });
+
+                testimonialCarousel.addEventListener('mouseup', (e) => {
+                    if (!isDragging) return;
+
+                    endX = e.clientX;
+                    endY = e.clientY;
+
+                    const deltaX = endX - startX;
+                    const deltaY = endY - startY;
+
+                    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                        if (deltaX > 0) {
+                            testimonialCurrentIndex = testimonialCurrentIndex === 0 ?
+                                testimonialTotalItems - testimonialItemsToShow :
+                                testimonialCurrentIndex - 1;
+                        } else {
+                            testimonialCurrentIndex = (testimonialCurrentIndex + 1) %
+                                (testimonialTotalItems - testimonialItemsToShow + 1);
+                        }
+                        updateTestimonialCarousel();
+                    }
+
+                    isDragging = false;
+                });
+
+                // Prevent text selection during drag
+                testimonialCarousel.addEventListener('selectstart', (e) => {
+                    if (isDragging) e.preventDefault();
+                });
+
+                // Auto-play testimonials carousel
+                setInterval(() => {
+                    testimonialCurrentIndex = (testimonialCurrentIndex + 1) % (testimonialTotalItems - testimonialItemsToShow + 1);
+                    updateTestimonialCarousel();
+                }, 5000);
+
+                // FAQ Accordion
+                document.querySelectorAll('.faq-question').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const targetId = button.getAttribute('data-target');
+                        const target = document.getElementById(targetId);
+                        const icon = button.querySelector('svg');
+
+                        // Close all other FAQs
+                        document.querySelectorAll('.faq-answer').forEach(answer => {
+                            if (answer.id !== targetId) {
+                                answer.classList.add('hidden');
+                                answer.previousElementSibling.querySelector('svg').style.transform = 'rotate(0deg)';
+                            }
+                        });
+
+                        // Toggle current FAQ
+                        target.classList.toggle('hidden');
+                        icon.style.transform = target.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                    });
+                });
+
+                // Smooth Scrolling for Navigation Links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+
+                // Navbar Background on Scroll
+                window.addEventListener('scroll', () => {
+                    const navbar = document.querySelector('nav');
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('backdrop-blur-lg', 'bg-white/95');
+                    } else {
+                        // Keep the background visible even at the top
+                        navbar.classList.add('backdrop-blur-lg', 'bg-white/95');
+                    }
+                });
+
+                // Add hover effects to buttons
+                document.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('mouseenter', () => {
+                        btn.style.transform = 'scale(1.05)';
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = 'scale(1)';
+                    });
+                });
+
+                // Pause carousels on hover
+                certCarousel.addEventListener('mouseenter', () => {
+                    certCarousel.style.animationPlayState = 'paused';
+                });
+                certCarousel.addEventListener('mouseleave', () => {
+                    certCarousel.style.animationPlayState = 'running';
+                });
+
+                testimonialCarousel.addEventListener('mouseenter', () => {
+                    testimonialCarousel.style.animationPlayState = 'paused';
+                });
+                testimonialCarousel.addEventListener('mouseleave', () => {
+                    testimonialCarousel.style.animationPlayState = 'running';
+                });
+
+                // Generate floating particles
+                function createParticles() {
+                    const particlesContainer = document.getElementById('particles');
+                    const particleCount = 50;
+
+                    for (let i = 0; i < particleCount; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = 'particle';
+
+                        // Random positioning and timing
+                        particle.style.left = Math.random() * 100 + '%';
+                        particle.style.animationDelay = Math.random() * 20 + 's';
+                        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+
+                        // Random colors from brand palette
+                        const colors = ['rgba(252, 45, 135, 0.6)', 'rgba(32, 220, 240, 0.6)', 'rgba(255, 181, 88, 0.6)', 'rgba(255, 255, 255, 0.4)'];
+                        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                        // Random size
+                        const size = Math.random() * 3 + 2;
+                        particle.style.width = size + 'px';
+                        particle.style.height = size + 'px';
+
+                        particlesContainer.appendChild(particle);
+                    }
+                }
+
+                // Initialize particles when page loads
+                window.addEventListener('load', createParticles);
+            </script>
+
+
+            <!-- WhatsApp Floating Button -->
+            <div id="whatsapp-float" class="fixed bottom-6  z-50">
+                <a href="https://wa.me/966115201390" target="_blank"
+                    class="flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 animate-bounce">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                    </svg>
+                </a>
+            </div>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+/* Jeelcode LMS - Custom Styles */
+
+/* Keyframe Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+    }
+    to {
+        box-shadow: 0 0 30px rgba(233, 30, 99, 0.6);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) translateX(0px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* Background & Layout */
+.animated-bg {
+    background: linear-gradient(-45deg, #e91e63, #f1f5f9, #f1f5f9, #00bcd4, #f1f5f9);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    backdrop-filter: blur(10px);
+
+}
+
+/* Glass Morphism Effects */
+.glass-bg {
+    background: rgba(0, 188, 212, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+Floating Particles
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: floatParticle 20s infinite linear;
+}
+
+/* Roadmap Styles */
+.roadmap-path {
+    stroke-dasharray: 5, 5;
+    animation: dash 20s linear infinite;
+}
+
+/* Scroll Animations */
+.scroll-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Interactive Effects */
+.hover-glow:hover {
+    animation: glow 0.3s ease-in-out;
+}
+
+/* Shiny Border Effect */
+.shiny-border {
+    position: relative;
+    background: linear-gradient(45deg, #e91e63, #00bcd4, #ff9800, #e91e63);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    padding: 2px;
+    border-radius: 1.5rem;
+}
+
+.shiny-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    border-radius: 1.5rem;
+    z-index: -1;
+}
+
+/* Fixed Height Cards */
+.pricing-card {
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card-features {
+    flex: 1;
+}
+
+.pricing-card-button {
+    margin-top: auto;
+}
+
+/* Touch-friendly testimonials carousel */
+#testimonials-carousel {
+    touch-action: pan-y; /* Allow vertical scrolling but handle horizontal swipes */
+    cursor: grab;
+    user-select: none;
+}
+
+#testimonials-carousel:active {
+    cursor: grabbing;
+}
+
+/* Smooth transitions for testimonials */
+#testimonials-carousel {
+    transition: transform 0.3s ease-out;
+}
+
+/* Touch feedback */
+.testimonial-card {
+    transition: transform 0.2s ease;
+}
+
+.testimonial-card:active {
+    transform: scale(0.98);
+}
